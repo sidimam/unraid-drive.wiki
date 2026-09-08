@@ -29,6 +29,10 @@ Leave everything at its default except what follows.
 | **media share** | `/mnt/user/media` | idem |
 | **downloads share** | `/mnt/user/downloads` | idem |
 
+### Per-user permissions (recommended)
+
+The template also maps **`/boot/config/shares` → `/unraid-shares` (read-only)** and sets **User authentication = optional**. With that, anyone who adds an Unraid **username and password** in the app gets exactly the share permissions configured in Unraid (*Shares → share → SMB Security Settings*: Public / Secure / Private with read and write user lists), like over SMB: shares they may not read are hidden, read-only ones stay read-only. Set User authentication to **required** if every client must log in as a user; **off** disables the feature (API key only, access = mounts).
+
 ### Mapping your own shares
 
 Each share you want to see on your device is one **Path** entry:
